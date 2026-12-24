@@ -219,7 +219,10 @@ input[type=range]:focus-visible{outline:2px solid #E11D2E;outline-offset:4px;bor
 .cnt.alert .s{color:#991B1B;font-weight:500}
 .cnt.good{background:#ECFDF5;border-color:rgba(5,150,105,.35)}
 .cnt.good .s{color:#047857;font-weight:500}
-.share{align-items:stretch;display:grid;grid-template-columns:1fr 300px;gap:28px}
+.share{align-items:stretch;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,440px);gap:28px}
+.share>*{min-width:0}
+.share .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:100%;align-content:center}
+.share .btn{min-width:0;width:100%;padding:0 12px;font-size:14px}
 .share .left{display:flex;flex-direction:column;min-width:0}
 .share .q{margin-bottom:16px}
 .preview{background:#F5F5F7;border:1px solid rgba(17,19,24,.08);border-radius:14px;padding:18px 20px;font-size:15px;line-height:1.55;color:#27272A;white-space:pre-line;text-align:left}
@@ -233,9 +236,9 @@ input[type=range]:focus-visible{outline:2px solid #E11D2E;outline-offset:4px;bor
 .clic .side{display:flex;flex-direction:column;align-items:flex-end;justify-self:end}
 .clic .cta{background:#fff;color:#111318}
 main{padding-bottom:64px}
-@media (max-width:1259px){
+@media (max-width:1024px){
   .share{grid-template-columns:1fr}
-  .share .btns{grid-template-columns:1fr 1fr}
+  .share .btns{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
 }
 @media (max-width:960px){
   .share{grid-template-columns:1fr}
@@ -244,7 +247,7 @@ main{padding-bottom:64px}
 @media (max-width:640px){
   .howto{font-size:14px;text-align:left;margin-bottom:12px}
   .howto b{white-space:normal}
-  .share .btns{grid-template-columns:1fr}
+  .share .btns{grid-template-columns:1fr;width:100%}
   .preview{font-size:14px;padding:16px}
   .lifebar .txt{justify-content:center;text-align:center;font-size:12.5px}
   .frise-head{align-items:center}
@@ -252,6 +255,12 @@ main{padding-bottom:64px}
   .clic-top{justify-content:center}
   .clic .side{align-items:center;justify-self:center;width:100%}
   main{padding-bottom:44px}
+}
+/* ---- correctif barre du haut sous 360 px ---- */
+@media (max-width:359px){
+  .tb-l{font-size:11px;gap:7px}
+  .tb-r{font-size:10.5px;padding:6px 0}
+  .topbar .wrap{gap:8px}
 }
 </style>
 </head>
