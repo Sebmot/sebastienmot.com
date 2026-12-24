@@ -293,7 +293,7 @@ main{padding-bottom:64px}
       <div class="card cnt"><div class="n" id="cJoursSante">6 903</div><div><div class="l">Journées en pleine santé</div><div class="s" id="cJoursSanteSub">sur 13 696 restantes, le reste au ralenti</div></div></div>
       <div class="card cnt alert" id="libresCard"><div class="n red" id="cLibres">0</div><div><div class="l">Années libres en pleine forme</div><div class="s" id="cLibresSub">si tu attends 67 ans</div></div></div>
       <div class="card cnt"><div class="n" id="cDiners">75</div><div><div class="l">Dîners avec un ami proche</div><div class="s">s’il vous reste 2 repas par an</div></div></div>
-      <div class="card cnt"><div class="n" id="cExp">25<small>ans</small></div><div><div class="l">D’expérience déjà accumulée</div><div class="s">qui valent de l’or pour d’autres</div></div></div>
+      <div class="card cnt"><div class="n" id="cExp">25<small>ans</small></div><div><div class="l">D’expérience déjà accumulée</div><div class="s" id="cExpSub">qui valent de l’or pour d’autres</div></div></div>
     </div>
   </div>
 
@@ -348,7 +348,7 @@ function compute(){
   var joursSante = Math.max(0, Math.round((Math.min(lifeExp, HEALTH) - age) * DAY));
   var libres = Math.max(0, +(Math.min(lifeExp, HEALTH) - controlAge).toFixed(1));
   var diners = Math.max(0, Math.round((lifeExp - age) * 2));
-  var exp = Math.max(1, age - 20);
+  var exp = Math.max(0, age - 20);
   return { daysLeft: daysLeft, pctLived: pctLived, noels: noels, etes: etes, joursSante: joursSante, libres: libres, diners: diners, exp: exp };
 }
 
@@ -634,8 +634,9 @@ function render(){
     }
   }
   $("cDiners").textContent = fmtInt(r.diners);
-  $("cExp").innerHTML = fmtInt(r.exp) + "<small>ans</small>";
-  $("clicTitle").textContent = "Tu as déjà " + r.exp + (r.exp > 1 ? " ans" : " an") + " d’expérience dans les jambes.";
+  $("cExp").innerHTML = fmtInt(r.exp) + "<small>" + (r.exp > 1 ? "ans" : "an") + "</small>";
+  $("cExpSub").textContent = r.exp === 0 ? "ton vrai terrain commence maintenant" : "qui valent de l’or pour d’autres";
+  $("clicTitle").textContent = r.exp === 0 ? "Tu as toute ta liberté devant toi : viens apprendre des vrais retours de terrain." : ("Tu as déjà " + r.exp + (r.exp > 1 ? " ans" : " an") + " d’expérience dans les jambes.");
   var txt = shareText(r);
   $("sharePreviewTxt").textContent = txt;
   $("btnX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt);
@@ -750,7 +751,7 @@ function drawCard(){
   var boxes = [
     { n: fmtInt(r.noels), l: "Noëls restants", col: "#FFFFFF" },
     { n: fmtInt(r.etes), l: "Étés en pleine forme", col: "#F59E0B" },
-    { n: fmtInt(r.exp), small: r.exp > 1 ? "ans" : "an", l: "D’expérience à partager", col: "#FFFFFF" }
+    { n: fmtInt(r.exp), small: r.exp > 1 ? "ans" : "an", l: r.exp === 0 ? "Tout reste à construire" : "D’expérience à partager", col: "#FFFFFF" }
   ];
   if (recovered) boxes.push({ n: "+" + fmtInt(rec), l: "Journées en pleine forme récupérées", sub: "en reprenant ton temps à " + c + " ans", col: "#10B981", tint: "rgba(16,185,129,0.12)", bd: "rgba(16,185,129,0.45)" });
   else {
