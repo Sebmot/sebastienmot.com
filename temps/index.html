@@ -16,9 +16,9 @@
 <meta property="og:url" content="https://sebastienmot.com/temps/">
 <meta property="og:title" content="Mon astuce pour arrêter de m’emmerder.">
 <meta property="og:description" content="On passe 45 ans à vendre nos meilleures journées en pleine santé, pour récupérer notre liberté au moment où l’énergie décroche. Fais le calcul pour toi en 10 secondes.">
-<meta property="og:image" content="https://sebastienmot.com/temps/assets/og-temps-2026.jpg">
-<meta property="og:image:secure_url" content="https://sebastienmot.com/temps/assets/og-temps-2026.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image" content="https://sebastienmot.com/temps/assets/og-temps-2026-v2.png">
+<meta property="og:image:secure_url" content="https://sebastienmot.com/temps/assets/og-temps-2026-v2.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mon compteur de vie : 38 Noëls restants, 19 étés en pleine forme, 25 ans d’expérience à partager. J’ai décidé d’arrêter de m’emmerder. Et toi ?">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mon astuce pour arrêter de m’emmerder.">
 <meta name="twitter:description" content="On passe 45 ans à vendre nos meilleures journées en pleine santé, pour récupérer notre liberté au moment où l’énergie décroche. Fais le calcul pour toi en 10 secondes.">
-<meta name="twitter:image" content="https://sebastienmot.com/temps/assets/og-temps-2026.jpg">
+<meta name="twitter:image" content="https://sebastienmot.com/temps/assets/og-temps-2026-v2.png">
 <meta name="twitter:image:alt" content="Mon compteur de vie : 38 Noëls restants, 19 étés en pleine forme, 25 ans d’expérience à partager. J’ai décidé d’arrêter de m’emmerder. Et toi ?">
 <script type="application/ld+json">
 {
@@ -38,7 +38,7 @@
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Web",
   "inLanguage": "fr-BE",
-  "image": "https://sebastienmot.com/temps/assets/og-temps-2026.jpg",
+  "image": "https://sebastienmot.com/temps/assets/og-temps-2026-v2.png",
   "author": { "@type": "Person", "name": "Sébastien Mot", "url": "https://sebastienmot.com/" }
 }
 </script>
@@ -64,7 +64,7 @@ a{color:inherit;text-decoration:none}
 .hero .wrap{position:relative}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-family:"GeistMono",monospace;font-size:11.5px;font-weight:500;letter-spacing:.12em;color:#E11D2E;margin:0 0 22px}
 .kicker i{width:24px;height:2px;background:#E11D2E;border-radius:1px}
-h1{margin:0;font-size:60px;font-weight:600;letter-spacing:-.04em;line-height:1.03}
+h1{margin:0;font-size:clamp(32px,4.1vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1.03;white-space:nowrap}
 h1 .dot{color:#E11D2E}
 .lead{margin:24px 0 0;font-size:19px;line-height:1.6;color:#4B5563;max-width:760px}
 .card{background:#F5F5F7;border:1px solid rgba(17,19,24,.08);border-radius:16px;box-shadow:0 1px 2px rgba(17,19,24,.04),0 8px 24px -16px rgba(17,19,24,.10)}
@@ -143,7 +143,7 @@ input[type=range]:focus-visible{outline:2px solid #E11D2E;outline-offset:4px;bor
   .share{flex-direction:column;align-items:stretch}
   .clic{grid-template-columns:1fr;gap:28px}
   .clic .cta{justify-self:start}
-  h1{font-size:50px}
+  h1{font-size:46px;white-space:normal}
 }
 @media (max-width:640px){
   .wrap{padding:0 20px}
@@ -152,7 +152,7 @@ input[type=range]:focus-visible{outline:2px solid #E11D2E;outline-offset:4px;bor
   .tb-r{font-size:11.5px;padding:6px 4px}
   .hero{padding:44px 0 36px;text-align:center}
   .kicker{justify-content:center}
-  h1{font-size:38px;letter-spacing:-.035em}
+  h1{font-size:36px;letter-spacing:-.035em;white-space:normal}
   .lead{font-size:16.5px;margin-left:auto;margin-right:auto}
   .settings{grid-template-columns:1fr;gap:12px}
   .settings .set:last-child{grid-column:auto}
@@ -182,6 +182,69 @@ input[type=range]:focus-visible{outline:2px solid #E11D2E;outline-offset:4px;bor
   .clic .cta{justify-self:center;white-space:normal;text-align:center;height:auto;min-height:52px;padding:12px 20px}
   .sources{flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:28px}
 }
+
+/* ---- ajouts GDS-59 ---- */
+@font-face{font-family:"InterVar";src:url("assets/inter-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+.howto{margin:0 0 14px;font-size:15px;line-height:1.55;color:#3F3F46;display:flex;gap:10px;align-items:flex-start}
+.howto b{color:#0F1115;font-weight:600;white-space:nowrap}
+.howto i{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#0F1115;color:#fff;font-style:normal;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.set .labrow{display:flex;align-items:center;gap:8px;min-height:22px}
+.set .num{width:22px;height:22px;border-radius:50%;background:#E9E9ED;color:#0F1115;font-family:"GeistMono",monospace;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.set .num.red{background:#E11D2E;color:#fff}
+.set-hot{border-color:rgba(225,29,46,.38);box-shadow:0 0 0 3px rgba(225,29,46,.06),0 8px 24px -16px rgba(225,29,46,.25)}
+.set .hint{font-size:12.5px;color:#E11D2E;font-weight:500;margin-top:8px}
+.set .note{margin-top:4px}
+.infowrap{position:relative;display:inline-flex}
+.infobtn{width:20px;height:20px;border-radius:50%;border:1px solid rgba(17,19,24,.28);background:#fff;color:#4B5563;font-family:"GeistMono",monospace;font-size:11.5px;font-weight:600;font-style:italic;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.infobtn:hover,.infobtn[aria-expanded=true]{border-color:#0F1115;color:#0F1115}
+.infobtn:focus-visible{outline:2px solid #E11D2E;outline-offset:2px}
+.infopop{position:absolute;top:calc(100% + 10px);left:-12px;width:300px;max-width:calc(100vw - 48px);background:#111318;color:#F3F4F6;font-size:13px;line-height:1.55;padding:14px 16px;border-radius:12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);z-index:20;font-weight:400}
+.infopop:before{content:"";position:absolute;top:-6px;left:var(--ax,16px);width:12px;height:12px;background:#111318;transform:rotate(45deg);border-radius:2px}
+.infopop[hidden]{display:none}
+.lifebar{margin:-4px 0 18px}
+.lifebar .track{position:relative;height:14px;border-radius:7px;background:#ECECEF;overflow:hidden;display:flex}
+.lifebar .done{background:linear-gradient(90deg,#0F1115,#3F3F46);height:100%}
+.lifebar .gold{background:#F59E0B;height:100%}
+.lifebar .late{background:#D4D4D8;height:100%}
+.lifebar .txt{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:13.5px;color:#4B5563;flex-wrap:wrap}
+.lifebar .txt b{color:#0F1115;font-weight:600}
+.cnt.alert{background:#FEF2F2;border-color:rgba(225,29,46,.35)}
+.cnt.alert .s{color:#991B1B;font-weight:500}
+.cnt.good{background:#ECFDF5;border-color:rgba(5,150,105,.35)}
+.cnt.good .s{color:#047857;font-weight:500}
+.share{align-items:stretch;display:grid;grid-template-columns:1fr 300px;gap:28px}
+.share .left{display:flex;flex-direction:column;min-width:0}
+.share .q{margin-bottom:16px}
+.preview{background:#F5F5F7;border:1px solid rgba(17,19,24,.08);border-radius:14px;padding:18px 20px;font-size:15px;line-height:1.55;color:#27272A;white-space:pre-line;text-align:left}
+.preview .pl{display:block;font-family:"GeistMono",monospace;font-size:11px;letter-spacing:.12em;color:#6B7280;margin-bottom:10px}
+.share .btns{align-content:center}
+.share .btns .btn.copy{background:#fff;color:#0F1115;border:1px solid rgba(17,19,24,.16);grid-column:1 / -1}
+.clic-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.clic-logo{font-family:"InterVar","Inter",ui-sans-serif,system-ui,sans-serif;white-space:nowrap;align-items:baseline;line-height:1;display:inline-flex;font-size:34px}
+.clic-logo__mark{color:#fff;letter-spacing:-.03em;transform-origin:50% 55%;background:#7a5c45;border-radius:.12em;padding:.06em .2em;font-weight:800;display:inline-block;transform:rotate(-6deg);box-shadow:.07em .09em #d9c7b5}
+.clic-logo__tld{color:#d9c7b5;letter-spacing:-.02em;margin-left:.2em;font-weight:500}
+.clic .micro{margin-top:12px;font-family:"GeistMono",monospace;font-size:12.5px;color:#9CA3AF;text-align:center}
+.clic .side{display:flex;flex-direction:column;align-items:flex-end;justify-self:end}
+.clic .cta{background:#fff;color:#111318}
+main{padding-bottom:64px}
+@media (max-width:1259px){
+  .share{grid-template-columns:1fr}
+  .share .btns{grid-template-columns:1fr 1fr}
+}
+@media (max-width:960px){
+  .share{grid-template-columns:1fr}
+  .share .btns{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .howto{font-size:14px;text-align:left;margin-bottom:12px}
+  .howto b{white-space:normal}
+  .share .btns{grid-template-columns:1fr}
+  .preview{font-size:14px;padding:16px}
+  .lifebar .txt{justify-content:center;text-align:center;font-size:12.5px}
+  .clic-top{justify-content:center}
+  .clic .side{align-items:center;justify-self:center;width:100%}
+  main{padding-bottom:44px}
+}
 </style>
 </head>
 <body>
@@ -194,22 +257,24 @@ input[type=range]:focus-visible{outline:2px solid #E11D2E;outline-offset:4px;bor
 </div></div>
 
 <main class="wrap">
+  <p class="howto"><i aria-hidden="true">?</i><span><b>Comment ça marche :</b> règle ton âge, ajuste si tu veux ton espérance de vie, puis glisse le curseur rouge vers la gauche pour voir combien de journées en pleine forme tu récupères.</span></p>
   <div class="settings">
-    <div class="card set"><label class="lab" for="ageInput">Ton âge</label><div class="val"><span id="ageVal">45</span><small>ans</small></div>
+    <div class="card set"><div class="labrow"><span class="num" aria-hidden="true">1</span><label class="lab" for="ageInput">Ton âge</label></div><div class="val"><span id="ageVal">45</span><small>ans</small></div>
       <input type="range" id="ageInput" min="15" max="90" step="1" value="45" aria-label="Ton âge">
       <div class="ticks"><span>15</span><span>90</span></div></div>
-    <div class="card set"><label class="lab" for="lifeInput">Espérance de vie</label><div class="val"><span id="lifeVal">82,5</span><small>ans</small></div>
+    <div class="card set"><div class="labrow"><span class="num" aria-hidden="true">2</span><label class="lab" for="lifeInput">Espérance de vie</label><span class="infowrap"><button class="infobtn" id="infoBtn" type="button" aria-label="Sources des chiffres" aria-expanded="false" aria-controls="infoPop">i</button><span class="infopop" id="infoPop" role="tooltip" hidden>Moyennes officielles Belgique : espérance de vie 82,5 ans (Statbel 2025), années de vie en bonne santé 63,9 ans (Eurostat 2024), pension légale 66 ans puis 67 ans dès 2030.</span></span></div><div class="val"><span id="lifeVal">82,5</span><small>ans</small></div>
       <input type="range" id="lifeInput" min="50" max="100" step="0.5" value="82.5" aria-label="Espérance de vie">
       <div class="note">Moyenne Belgique par défaut (Statbel 2025)</div></div>
-    <div class="card set"><label class="lab" for="ctrlInput">Âge où tu reprends ton temps</label><div class="val"><span id="ctrlVal">67</span><small>ans</small></div>
+    <div class="card set set-hot"><div class="labrow"><span class="num red" aria-hidden="true">3</span><label class="lab" for="ctrlInput">Âge où tu reprends ton temps</label></div><div class="val"><span id="ctrlVal">67</span><small>ans</small></div>
       <input type="range" class="red" id="ctrlInput" min="45" max="85" step="1" value="67" aria-label="Âge où tu reprends ton temps">
+      <div class="hint" id="ctrlHint">← Glisse à gauche pour tester plus tôt</div>
       <div class="note" id="ctrlNote">Pension légale : 66 ans, puis 67 ans dès 2030</div></div>
   </div>
   <div class="pill-row"><div class="pill" id="pill" aria-live="polite">Glisse vers 50 ans : tu récupères <b>+5 077 journées</b> en pleine forme.</div></div>
 
   <div class="block">
     <div class="sec-head"><h2>Frise de ta vie &amp; courbe d’énergie</h2>
-      <div class="legend"><span><i style="width:22px;height:3px;background:#0F1115;border-radius:2px"></i>Énergie / santé</span><span><i style="width:14px;height:14px;background:rgba(225,29,46,.16);border-radius:3px"></i>Fenêtre d’or</span><span><i style="width:14px;height:14px;background:rgba(225,29,46,.38);border-radius:3px"></i>Temps libre en pleine forme</span><span><i style="width:3px;height:14px;background:#E11D2E;border-radius:2px"></i>Aujourd’hui</span></div></div>
+      <div class="legend"><span><i style="width:22px;height:3px;background:#0F1115;border-radius:2px"></i>Énergie / santé</span><span><i style="width:14px;height:14px;background:#F59E0B;border-radius:3px"></i>Fenêtre d’or</span><span><i style="width:14px;height:14px;background:#10B981;border-radius:3px"></i>Temps libre en pleine forme</span><span><i style="width:3px;height:14px;background:#E11D2E;border-radius:2px"></i>Aujourd’hui</span></div></div>
     <div class="card frise"><div id="friseHost"></div></div>
   </div>
 
@@ -219,37 +284,43 @@ input[type=range]:focus-visible{outline:2px solid #E11D2E;outline-offset:4px;bor
   </div>
 
   <div class="block">
-    <div class="sec-head"><h2>Ce qu’il te reste, en vrai.</h2><p id="remainInfo">13 696 journées restantes · 54,5 % de ta vie déjà vécue</p></div>
+    <div class="sec-head"><h2>Ce qu’il te reste, en vrai.</h2></div>
+    <div class="lifebar"><div class="track" aria-hidden="true"><div class="done" id="lbDone"></div><div class="gold" id="lbGold"></div><div class="late" id="lbLate"></div></div>
+      <div class="txt"><span id="lbTxt"><b>54,5 % de ta vie déjà passée</b></span><span id="remainInfo">13 696 journées restantes</span></div></div>
     <div class="counters">
-      <div class="card cnt"><div class="n" id="cNoels">38</div><div><div class="l">Noëls restants</div><div class="s"></div></div></div>
-      <div class="card cnt"><div class="n" id="cEtes">19</div><div><div class="l">Étés en pleine forme</div><div class="s">avant 63,9 ans</div></div></div>
-      <div class="card cnt"><div class="n" id="cJoursSante">6 903</div><div><div class="l">Journées en pleine santé</div><div class="s" id="cJoursSanteSub">sur 13 696 restantes</div></div></div>
-      <div class="card cnt"><div class="n red" id="cLibres">0</div><div><div class="l">Années libres en pleine forme</div><div class="s" id="cLibresSub">si tu attends 67 ans</div></div></div>
-      <div class="card cnt"><div class="n" id="cDiners">75</div><div><div class="l">Dîners avec un ami proche</div><div class="s">vu 2 fois par an</div></div></div>
-      <div class="card cnt"><div class="n" id="cExp">25<small>ans</small></div><div><div class="l">D’expérience déjà accumulée</div><div class="s">depuis tes 20 ans</div></div></div>
+      <div class="card cnt"><div class="n" id="cNoels">38</div><div><div class="l">Noëls restants</div><div class="s">pas un de plus, en moyenne</div></div></div>
+      <div class="card cnt"><div class="n" id="cEtes">19</div><div><div class="l">Étés en pleine forme</div><div class="s">avant la bascule des 63,9 ans</div></div></div>
+      <div class="card cnt"><div class="n" id="cJoursSante">6 903</div><div><div class="l">Journées en pleine santé</div><div class="s" id="cJoursSanteSub">sur 13 696 restantes, le reste au ralenti</div></div></div>
+      <div class="card cnt alert" id="libresCard"><div class="n red" id="cLibres">0</div><div><div class="l">Années libres en pleine forme</div><div class="s" id="cLibresSub">si tu attends 67 ans</div></div></div>
+      <div class="card cnt"><div class="n" id="cDiners">75</div><div><div class="l">Dîners avec un ami proche</div><div class="s">s’il vous reste 2 repas par an</div></div></div>
+      <div class="card cnt"><div class="n" id="cExp">25<small>ans</small></div><div><div class="l">D’expérience déjà accumulée</div><div class="s">qui valent de l’or pour d’autres</div></div></div>
     </div>
   </div>
 
   <div class="share">
-    <div><div class="k">TA PHRASE PRÊTE À PARTAGER</div><div class="q">« Tu donnes vraiment une de ces journées à ce qui t’emmerde aujourd’hui ? »</div></div>
+    <div class="left"><div class="k">TA PHRASE PRÊTE À PARTAGER</div><div class="q">« Tu donnes vraiment une de ces journées à ce qui t’emmerde aujourd’hui ? »</div>
+      <div class="preview" id="sharePreview"><span class="pl">APERÇU DE TON TEXTE</span><span id="sharePreviewTxt"></span></div></div>
     <div class="btns">
       <a class="btn" id="btnX" style="background:#0F1115" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Partager sur X</a>
       <a class="btn" id="btnIn" style="background:#0A66C2" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsebastienmot.com%2Ftemps%2F" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>Partager sur LinkedIn</a>
       <a class="btn" id="btnFb" style="background:#1877F2" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>Partager sur Facebook</a>
       <button class="btn" id="btnCard" type="button" style="background:#fff;color:#0F1115;border:1px solid rgba(17,19,24,.16)"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1115" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Télécharger ma carte</button>
+      <button class="btn copy" id="btnCopy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1115" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copier le texte</button>
     </div>
   </div>
 
   <div class="clic">
     <div>
-      <div class="badge">LANCEMENT · CLIC.BLOG</div>
+      <div class="clic-top"><a class="clic-logo" href="https://clic.blog" target="_blank" rel="noopener noreferrer" aria-label="clic.blog"><span class="clic-logo__mark">Clic</span><span class="clic-logo__tld">.blog</span></a><span class="badge">LANCEMENT</span></div>
       <h2 id="clicTitle">Tu as déjà 25 ans d’expérience dans les jambes.</h2>
-      <p>Tes erreurs, tes raccourcis et ce qui t’a fait gagner du temps valent de l’or pour quelqu’un d’autre. Viens partager ton vrai retour de terrain avec d’autres entrepreneurs sur <b>clic.blog</b>.</p>
+      <p>Tu viens de voir combien de temps il te reste en pleine forme. Ne le laisse pas filer : tes erreurs, tes raccourcis et ce qui t’a fait gagner du temps valent de l’or pour quelqu’un d’autre. Raconte ton vrai retour de terrain sur <b>clic.blog</b>, maintenant.</p>
     </div>
-    <a class="cta" href="https://clic.blog" target="_blank" rel="noopener noreferrer">Partager mon expérience sur clic.blog <span>→</span></a>
+    <div class="side">
+      <a class="cta" href="https://clic.blog" target="_blank" rel="noopener noreferrer">Je partage mon expérience sur clic.blog <span>→</span></a>
+      <div class="micro">Gratuit · 2 minutes · Sans blabla</div>
+    </div>
   </div>
 
-  <div class="sources"><div>Moyennes officielles Belgique : espérance de vie 82,5 ans (Statbel 2025), années de vie en bonne santé 63,9 ans (Eurostat 2024), pension légale 66 ans puis 67 ans dès 2030.</div><div class="mono">sebastienmot.com/temps</div></div>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -344,8 +415,8 @@ function renderFrise(mobile){
   var X = function(a){ return Math.max(0, Math.min(W, a / lifeExp * W)); };
   var s = [];
   s.push('<svg viewBox="0 0 ' + W + ' ' + L.H + '" xmlns="http://www.w3.org/2000/svg" font-family="Geist, sans-serif" role="img" aria-label="Frise de ta vie : tu es ici à ' + age + ' ans, bascule pleine santé à 63,9 ans, reprise de ton temps à ' + c + ' ans, espérance de vie ' + fmtLife(lifeExp) + ' ans">');
-  s.push('<style>.halo{paint-order:stroke;stroke:#F5F5F7;stroke-width:3.5px;stroke-linejoin:round}</style><defs><linearGradient id="cg' + (mobile ? "m" : "d") + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E11D2E" stop-opacity="0.20"/><stop offset="1" stop-color="#E11D2E" stop-opacity="0.02"/></linearGradient></defs>');
-  var gid = "cg" + (mobile ? "m" : "d");
+  s.push('<style>.halo{paint-order:stroke;stroke:#F5F5F7;stroke-width:3.5px;stroke-linejoin:round}</style><defs><linearGradient id="gg' + (mobile ? "m" : "d") + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.34"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0.05"/></linearGradient><linearGradient id="vg' + (mobile ? "m" : "d") + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10B981" stop-opacity="0.38"/><stop offset="1" stop-color="#10B981" stop-opacity="0.08"/></linearGradient></defs>');
+  var gid = "gg" + (mobile ? "m" : "d"), vid = "vg" + (mobile ? "m" : "d");
 
   /* courbe + aire sous la courbe */
   var pts = [], area = [];
@@ -360,6 +431,15 @@ function renderFrise(mobile){
     for (var k2 = 0; k2 <= 120; k2++){ var a2 = age + (goldEnd - age) * k2 / 120; d += " L " + X(a2).toFixed(1) + " " + curveY(a2).toFixed(1); }
     d += " L " + X(goldEnd).toFixed(1) + " " + L.base + " Z";
     s.push('<path d="' + d + '" fill="url(#' + gid + ')"/>');
+    if (c < goldEnd) {
+      var gs = Math.max(age, c);
+      if (gs < goldEnd) {
+        var dv = "M " + X(gs).toFixed(1) + " " + L.base;
+        for (var k3 = 0; k3 <= 120; k3++){ var a3 = gs + (goldEnd - gs) * k3 / 120; dv += " L " + X(a3).toFixed(1) + " " + curveY(a3).toFixed(1); }
+        dv += " L " + X(goldEnd).toFixed(1) + " " + L.base + " Z";
+        s.push('<path data-role="reclaimed-curve" d="' + dv + '" fill="url(#' + vid + ')"/>');
+      }
+    }
   }
   s.push('<path d="' + line + '" fill="none" stroke="#0F1115" stroke-width="' + (mobile ? 2.2 : 2.5) + '" stroke-linecap="round" stroke-linejoin="round"/>');
   s.push('<text x="4" y="' + (mobile ? 104 : L.top + 34) + '" font-size="' + (mobile ? 10 : 11) + '" fill="#9CA3AF" font-family="GeistMono, monospace">ÉNERGIE / SANTÉ</text>');
@@ -375,10 +455,10 @@ function renderFrise(mobile){
   });
   /* surcouche fenêtre d’or sur les chapitres, puis temps libre repris */
   if (age < goldEnd) {
-    s.push('<rect x="' + X(age).toFixed(1) + '" y="' + L.chY + '" width="' + (X(goldEnd) - X(age)).toFixed(1) + '" height="' + L.chH + '" fill="rgba(225,29,46,0.10)"/>');
+    s.push('<rect x="' + X(age).toFixed(1) + '" y="' + L.chY + '" width="' + (X(goldEnd) - X(age)).toFixed(1) + '" height="' + L.chH + '" fill="rgba(245,158,11,0.22)"/>');
     if (c < goldEnd) {
       var rs = Math.max(age, c);
-      if (rs < goldEnd) s.push('<rect data-role="reclaimed" x="' + X(rs).toFixed(1) + '" y="' + L.chY + '" width="' + (X(goldEnd) - X(rs)).toFixed(1) + '" height="' + L.chH + '" fill="rgba(225,29,46,0.30)"/>');
+      if (rs < goldEnd) s.push('<rect data-role="reclaimed" x="' + X(rs).toFixed(1) + '" y="' + L.chY + '" width="' + (X(goldEnd) - X(rs)).toFixed(1) + '" height="' + L.chH + '" fill="rgba(16,185,129,0.36)"/>');
     }
   }
   /* libellé fenêtre d’or, sous la courbe */
@@ -388,7 +468,7 @@ function renderFrise(mobile){
     var gx = (X(age) + X(goldEnd)) / 2, gw = textW(gl, mobile ? 11 : 13.5, false);
     gx = Math.max(gw / 2 + 2, Math.min(W - gw / 2 - 2, gx));
     var gyMid = (curveY((age + goldEnd) / 2) + L.base) / 2 + 4;
-    if (L.base - curveY((age + goldEnd) / 2) > 40) s.push('<text x="' + gx.toFixed(1) + '" y="' + gyMid.toFixed(1) + '" text-anchor="middle" font-size="' + (mobile ? 11 : 13.5) + '" font-weight="600" fill="#B91C1C">' + esc(gl) + '</text>');
+    if (L.base - curveY((age + goldEnd) / 2) > 40) s.push('<text x="' + gx.toFixed(1) + '" y="' + gyMid.toFixed(1) + '" text-anchor="middle" font-size="' + (mobile ? 11 : 13.5) + '" font-weight="600" fill="#B45309">' + esc(gl) + '</text>');
   }
 
   /* accolade : années avant de reprendre ton temps */
@@ -411,8 +491,9 @@ function renderFrise(mobile){
     s.push('<line x1="' + xH.toFixed(1) + '" y1="' + (L.top + 30) + '" x2="' + xH.toFixed(1) + '" y2="' + (L.chY + L.chH) + '" stroke="#0F1115" stroke-width="1.5" stroke-dasharray="4 4"/>');
     s.push('<circle cx="' + xH.toFixed(1) + '" cy="' + curveY(HEALTH).toFixed(1) + '" r="4.5" fill="#fff" stroke="#0F1115" stroke-width="2"/>');
   }
-  s.push('<line x1="' + xC.toFixed(1) + '" y1="' + (L.top + 66) + '" x2="' + xC.toFixed(1) + '" y2="' + (L.chY + L.chH) + '" stroke="#4B5563" stroke-width="1.5" stroke-dasharray="2 4"/>');
-  s.push('<circle cx="' + xC.toFixed(1) + '" cy="' + curveY(Math.min(c, lifeExp)).toFixed(1) + '" r="4.5" fill="#fff" stroke="#4B5563" stroke-width="2"/>');
+  var cCol = (c < HEALTH && c >= age) ? "#059669" : "#4B5563";
+  s.push('<line x1="' + xC.toFixed(1) + '" y1="' + (L.top + 66) + '" x2="' + xC.toFixed(1) + '" y2="' + (L.chY + L.chH) + '" stroke="' + cCol + '" stroke-width="' + (cCol === "#059669" ? 2.5 : 1.5) + '" stroke-dasharray="2 4"/>');
+  s.push('<circle cx="' + xC.toFixed(1) + '" cy="' + curveY(Math.min(c, lifeExp)).toFixed(1) + '" r="4.5" fill="#fff" stroke="' + cCol + '" stroke-width="2"/>');
 
   /* étiquettes du haut : 3 rangées, ancrage intelligent pour éviter les chevauchements */
   var rows = [];
@@ -442,7 +523,7 @@ function renderFrise(mobile){
   if (c > HEALTH) { var dd = +(c - HEALTH).toFixed(1); cSub = fmt1(dd) + (dd > 1 ? " ans après la bascule" : " an après la bascule"); }
   else if (c < HEALTH) { var d2 = +(HEALTH - c).toFixed(1); cSub = fmt1(d2) + (d2 > 1 ? " ans avant la bascule" : " an avant la bascule"); }
   else cSub = "au moment de la bascule";
-  s.push(place(xC, cLabel, cSub, 2, "#4B5563", xC >= xH ? "start" : "end"));
+  s.push(place(xC, cLabel, cSub, 2, (c < HEALTH && c >= age) ? "#047857" : "#4B5563", xC >= xH ? "start" : "end"));
 
   /* aujourd’hui */
   s.push('<line x1="' + xA.toFixed(1) + '" y1="' + (L.top - 8) + '" x2="' + xA.toFixed(1) + '" y2="' + (L.chY + L.chH) + '" stroke="#E11D2E" stroke-width="2"/>');
@@ -480,8 +561,35 @@ function setFill(input){
   input.style.setProperty("--p", (max > min ? (v - min) / (max - min) * 100 : 0).toFixed(2) + "%");
 }
 
+function pl(n, one, many){ return n > 1 ? many : one; }
+function recoveredDays(){
+  var end = Math.min(state.lifeExp, HEALTH);
+  return Math.max(0, Math.round((end - state.controlAge) * DAY));
+}
 function shareText(r){
-  return "À " + state.age + " ans, il me reste " + r.noels + " Noëls et " + r.etes + " étés en pleine forme. J’ai décidé d’arrêter de m’emmerder. Fais ton calcul ici : " + PAGE_URL;
+  var age = state.age, c = state.controlAge;
+  var noels = r.noels + " " + pl(r.noels, "Noël", "Noëls");
+  var etes = r.etes + " " + pl(r.etes, "été", "étés") + " en pleine forme";
+  var t = "Je viens de faire le calcul de mon temps réel.\n\n";
+  if (age >= HEALTH) {
+    t += "À " + age + " ans, il me reste " + noels + ".\n";
+    t += "Ma pleine forme est derrière moi, mais pas mon envie de vivre.\n\n";
+    t += "J’ai décidé d’arrêter de m’emmerder.\n";
+  } else if (c < HEALTH) {
+    t += "À " + age + " ans, il me reste " + noels + " et " + etes + ".\n";
+    var d = recoveredDays();
+    t += "En reprenant mon temps à " + c + " ans, je récupère +" + fmtInt(d) + " " + pl(d, "journée", "journées") + " en pleine forme.\n\n";
+    t += "J’ai décidé d’arrêter de m’emmerder.\n";
+  } else {
+    t += "À " + age + " ans, il me reste :\n";
+    t += "• " + noels + "\n";
+    t += "• " + etes + "\n";
+    var lib = r.libres % 1 === 0 ? fmtInt(r.libres) : fmt1(r.libres);
+    t += "• " + lib + " " + pl(r.libres, "année libre", "années libres") + " avant 63,9 ans si j’attends " + c + " ans.\n\n";
+    t += (r.libres === 0 ? "Et merde. " : "") + "J’ai décidé d’arrêter de m’emmerder.\n";
+  }
+  t += "Fais ton calcul en 10 secondes : " + PAGE_URL;
+  return t;
 }
 
 function render(){
@@ -494,19 +602,42 @@ function render(){
   $("pill").innerHTML = pillHtml();
   $("todayTitle").textContent = "Là où tu en es aujourd’hui (" + age + " ans)";
   $("todayText").textContent = messageFor(age);
-  $("remainInfo").textContent = fmtInt(r.daysLeft) + " journées restantes · " + fmt1(r.pctLived) + " % de ta vie déjà vécue";
+  $("remainInfo").textContent = fmtInt(r.daysLeft) + " " + pl(r.daysLeft, "journée restante", "journées restantes");
+  $("lbTxt").innerHTML = "<b>" + fmt1(r.pctLived) + " % de ta vie déjà passée</b>";
+  var goldEndL = Math.min(state.lifeExp, HEALTH);
+  var donePct = Math.min(100, r.pctLived);
+  var goldPct = Math.max(0, (goldEndL - age) / state.lifeExp * 100);
+  if (donePct + goldPct > 100) goldPct = 100 - donePct;
+  $("lbDone").style.width = donePct.toFixed(2) + "%";
+  $("lbGold").style.width = goldPct.toFixed(2) + "%";
+  $("lbLate").style.width = Math.max(0, 100 - donePct - goldPct).toFixed(2) + "%";
+  $("ctrlHint").textContent = state.controlAge > state.age ? "← Glisse à gauche pour tester plus tôt" : "Tu reprends ton temps dès maintenant";
   $("cNoels").textContent = fmtInt(r.noels);
   $("cEtes").textContent = fmtInt(r.etes);
   $("cJoursSante").textContent = fmtInt(r.joursSante);
-  $("cJoursSanteSub").textContent = "sur " + fmtInt(r.daysLeft) + " restantes";
-  var lib = $("cLibres");
+  $("cJoursSanteSub").textContent = "sur " + fmtInt(r.daysLeft) + " restantes, le reste au ralenti";
+  var lib = $("cLibres"), card = $("libresCard"), c = state.controlAge;
   lib.textContent = r.libres % 1 === 0 ? fmtInt(r.libres) : fmt1(r.libres);
-  lib.className = "n " + (r.libres > 0 ? "green" : "red");
-  $("cLibresSub").textContent = "si tu attends " + state.controlAge + " ans";
+  if (r.libres > 0) {
+    lib.className = "n green"; card.className = "card cnt good";
+    var dd = recoveredDays();
+    $("cLibresSub").textContent = "+" + fmtInt(dd) + " " + pl(dd, "journée", "journées") + " en pleine forme " + pl(dd, "récupérée", "récupérées");
+  } else {
+    lib.className = "n red"; card.className = "card cnt alert";
+    if (c > HEALTH) {
+      var gap = +(c - HEALTH).toFixed(1);
+      $("cLibresSub").textContent = "Tu attends " + c + " ans : " + fmt1(gap) + (gap > 1 ? " ans" : " an") + " après la fin de ta pleine forme";
+    } else if (age >= HEALTH) {
+      $("cLibresSub").textContent = "La bascule des 63,9 ans est déjà passée";
+    } else {
+      $("cLibresSub").textContent = "Si tu attends " + c + " ans";
+    }
+  }
   $("cDiners").textContent = fmtInt(r.diners);
   $("cExp").innerHTML = fmtInt(r.exp) + "<small>ans</small>";
   $("clicTitle").textContent = "Tu as déjà " + r.exp + (r.exp > 1 ? " ans" : " an") + " d’expérience dans les jambes.";
   var txt = shareText(r);
+  $("sharePreviewTxt").textContent = txt;
   $("btnX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt);
   $("btnFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(PAGE_URL) + "&quote=" + encodeURIComponent(txt);
   drawFrise();
@@ -535,91 +666,197 @@ function copyText(txt){
   return new Promise(function(res, rej){ try { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); res(); } catch (e) { rej(e); } });
 }
 $("btnIn").addEventListener("click", function(){
-  copyText(shareText(compute())).then(function(){ toast("Texte copié : colle-le dans ton post LinkedIn."); }, function(){ toast("Copie le texte de ta carte et colle-le sur LinkedIn."); });
+  copyText(shareText(compute())).then(function(){ toast("Texte copié : colle-le directement dans ton post LinkedIn !"); }, function(){ toast("Copie le texte de l’aperçu et colle-le sur LinkedIn."); });
 });
+$("btnFb").addEventListener("click", function(){
+  copyText(shareText(compute())).then(function(){ toast("Texte copié : colle-le directement dans ton post Facebook !"); }, function(){ toast("Copie le texte de l’aperçu et colle-le sur Facebook."); });
+});
+$("btnCopy").addEventListener("click", function(){
+  copyText(shareText(compute())).then(function(){ toast("Texte copié. Colle-le où tu veux !"); }, function(){ toast("La copie n’a pas fonctionné. Sélectionne le texte de l’aperçu."); });
+});
+
+/* ---------- Bouton i : sources ---------- */
+(function(){
+  var b = $("infoBtn"), pop = $("infoPop");
+  function open(o){ pop.hidden = !o; b.setAttribute("aria-expanded", o ? "true" : "false"); }
+  b.addEventListener("click", function(e){ e.stopPropagation(); open(pop.hidden); });
+  function place(){
+    pop.style.left = ""; pop.style.right = "";
+    var card = b.closest(".set").getBoundingClientRect();
+    var w = pop.offsetWidth;
+    var wantLeft = Math.max(12, Math.min(card.left, window.innerWidth - 12 - w));
+    var wrapLeft = b.parentNode.getBoundingClientRect().left;
+    pop.style.left = (wantLeft - wrapLeft) + "px";
+    var pr = pop.getBoundingClientRect(), br = b.getBoundingClientRect();
+    pop.style.setProperty("--ax", (br.left + br.width / 2 - pr.left - 6) + "px");
+  }
+  b.addEventListener("click", function(){ if (!pop.hidden) place(); });
+  window.addEventListener("resize", function(){ if (!pop.hidden) place(); });
+  document.addEventListener("click", function(e){ if (!pop.hidden && !pop.contains(e.target)) open(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !pop.hidden) { open(false); b.focus(); } });
+})();
 
 /* ---------- Carte PNG 1200×630 ---------- */
 function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
 function drawCard(){
   var cv = $("cardCanvas"), ctx = cv.getContext("2d"), r = compute();
-  var age = state.age, lifeExp = state.lifeExp;
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  var age = state.age, lifeExp = state.lifeExp, c = state.controlAge;
+  var S = 2;
+  if (cv.width !== 1200 * S) { cv.width = 1200 * S; cv.height = 630 * S; }
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  var MONO = '"GeistMono", monospace', SANS = '"Geist", sans-serif';
+  function ls(v){ try { ctx.letterSpacing = v; } catch (e) {} }
+
+  /* fond */
   ctx.fillStyle = "#111318"; ctx.fillRect(0, 0, 1200, 630);
   ctx.save();
   ctx.beginPath(); ctx.rect(0, 0, 1200, 630); ctx.clip();
-  /* grille avec masque radial */
-  var grid = document.createElement("canvas"); grid.width = 1200; grid.height = 630;
-  var g = grid.getContext("2d");
+  var grid = document.createElement("canvas"); grid.width = 1200 * S; grid.height = 630 * S;
+  var g = grid.getContext("2d"); g.scale(S, S);
   g.strokeStyle = "rgba(255,255,255,0.035)"; g.lineWidth = 1;
   for (var x = 0; x <= 1200; x += 48) { g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, 630); g.stroke(); }
   for (var y = 0; y <= 630; y += 48) { g.beginPath(); g.moveTo(0, y + 0.5); g.lineTo(1200, y + 0.5); g.stroke(); }
   g.globalCompositeOperation = "destination-in";
-  g.save(); g.translate(600, 252); g.scale(960, 504);
+  g.save(); g.translate(600, 260); g.scale(980, 520);
   var mg = g.createRadialGradient(0, 0, 0, 0, 0, 1);
-  mg.addColorStop(0, "rgba(0,0,0,1)"); mg.addColorStop(0.3, "rgba(0,0,0,1)"); mg.addColorStop(1, "rgba(0,0,0,0)");
+  mg.addColorStop(0, "rgba(0,0,0,1)"); mg.addColorStop(0.35, "rgba(0,0,0,1)"); mg.addColorStop(1, "rgba(0,0,0,0)");
   g.fillStyle = mg; g.fillRect(-1, -1, 2, 2); g.restore();
-  ctx.drawImage(grid, 0, 0);
-  /* halo rouge */
-  ctx.save(); ctx.translate(1040, 630); ctx.scale(1, 1);
-  var rg = ctx.createRadialGradient(0, 0, 0, 0, 0, 320);
-  rg.addColorStop(0, "rgba(225,29,46,0.20)"); rg.addColorStop(0.65, "rgba(225,29,46,0)"); rg.addColorStop(1, "rgba(225,29,46,0)");
-  ctx.fillStyle = rg; ctx.fillRect(-340, -340, 680, 680); ctx.restore();
+  ctx.drawImage(grid, 0, 0, 1200, 630);
+  var rg = ctx.createRadialGradient(1060, 640, 0, 1060, 640, 380);
+  rg.addColorStop(0, "rgba(225,29,46,0.18)"); rg.addColorStop(1, "rgba(225,29,46,0)");
+  ctx.fillStyle = rg; ctx.fillRect(680, 260, 520, 370);
+  var gg = ctx.createRadialGradient(560, 330, 0, 560, 330, 360);
+  gg.addColorStop(0, "rgba(245,158,11,0.07)"); gg.addColorStop(1, "rgba(245,158,11,0)");
+  ctx.fillStyle = gg; ctx.fillRect(200, 0, 720, 630);
   ctx.restore();
 
-  var MONO = '"GeistMono", monospace', SANS = '"Geist", sans-serif';
-  /* pastille */
-  var tag = "MON COMPTEUR DE VIE · " + age + " ANS";
-  ctx.font = "500 13px " + MONO;
-  try { ctx.letterSpacing = "1.5px"; } catch (e) {}
+  /* en-tête */
+  var tag = "MON COMPTEUR DE VIE · " + age + " ANS · " + fmt1(r.pctLived) + " % DÉJÀ VÉCU";
+  ctx.font = "600 14px " + MONO; ls("1.4px");
   var tw = ctx.measureText(tag).width;
-  ctx.fillStyle = "#E11D2E"; rr(ctx, 64, 52, tw + 28, 32, 16); ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.fillText(tag, 78, 69);
+  ctx.fillStyle = "#E11D2E"; rr(ctx, 64, 40, tw + 32, 34, 17); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.fillText(tag, 80, 58);
+  ls("0px");
   ctx.fillStyle = "#9CA3AF"; ctx.font = "400 15px " + MONO; ctx.textAlign = "right";
-  try { ctx.letterSpacing = "0px"; } catch (e) {}
-  ctx.fillText("sebastienmot.com/temps", 1136, 68);
-  ctx.textAlign = "left";
+  ctx.fillText("sebastienmot.com/temps", 1136, 57);
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
 
-  /* 3 chiffres */
-  var cols = [64, 421, 779];
-  for (var i = 1; i < 3; i++){ ctx.fillStyle = "rgba(255,255,255,0.10)"; ctx.fillRect(cols[i] - 32, 150, 1, 170); }
-  ctx.textBaseline = "alphabetic";
-  var stats = [
-    { n: fmtInt(r.noels), l: "Noëls restants", red: false },
-    { n: fmtInt(r.etes), l: "Étés en pleine forme", red: true },
-    { n: fmtInt(r.exp), l: "D’expérience à partager", red: false, small: "ans" }
+  /* 4 blocs chiffres */
+  var end = Math.min(lifeExp, HEALTH);
+  var rec = recoveredDays();
+  var recovered = c < HEALTH && rec > 0;
+  var boxes = [
+    { n: fmtInt(r.noels), l: "Noëls restants", col: "#FFFFFF" },
+    { n: fmtInt(r.etes), l: "Étés en pleine forme", col: "#F59E0B" },
+    { n: fmtInt(r.exp), small: r.exp > 1 ? "ans" : "an", l: "D’expérience à partager", col: "#FFFFFF" }
   ];
-  stats.forEach(function(st, i){
-    ctx.font = "600 112px " + SANS; ctx.fillStyle = st.red ? "#E11D2E" : "#fff";
-    ctx.fillText(st.n, cols[i], 258);
-    if (st.small) { var nw = ctx.measureText(st.n).width; ctx.font = "500 44px " + SANS; ctx.fillStyle = "#fff"; ctx.fillText(st.small, cols[i] + nw + 8, 258); }
-    ctx.font = "500 22px " + SANS; ctx.fillStyle = "#D1D5DB"; ctx.fillText(st.l, cols[i], 296);
+  if (recovered) boxes.push({ n: "+" + fmtInt(rec), l: "Journées en pleine forme récupérées", sub: "en reprenant ton temps à " + c + " ans", col: "#10B981", tint: "rgba(16,185,129,0.12)", bd: "rgba(16,185,129,0.45)" });
+  else {
+    var lib = r.libres % 1 === 0 ? fmtInt(r.libres) : fmt1(r.libres);
+    boxes.push({ n: lib, l: (r.libres > 1 ? "ans libres" : "année libre") + " avant 63,9 ans", sub: c > HEALTH ? "si tu attends " + c + " ans" : (age >= HEALTH ? "la bascule est passée" : ""), col: "#FF3B4E", tint: "rgba(225,29,46,0.13)", bd: "rgba(225,29,46,0.5)" });
+  }
+  var bx0 = 64, gap = 16, bw = (1072 - 3 * gap) / 4, by = 100, bh = 176;
+  boxes.forEach(function(b, i){
+    var x = bx0 + i * (bw + gap);
+    rr(ctx, x, by, bw, bh, 18);
+    ctx.fillStyle = b.tint || "rgba(255,255,255,0.045)"; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = b.bd || "rgba(255,255,255,0.09)"; ctx.stroke();
+    var fs = 84;
+    ctx.font = "600 " + fs + "px " + SANS;
+    var total = ctx.measureText(b.n).width + (b.small ? 8 + (ctx.font = "500 30px " + SANS, ctx.measureText(b.small).width) : 0);
+    while (total > bw - 36 && fs > 40) { fs -= 4; ctx.font = "600 " + fs + "px " + SANS; total = ctx.measureText(b.n).width + (b.small ? 8 + (ctx.font = "500 30px " + SANS, ctx.measureText(b.small).width) : 0); }
+    var sx = x + (bw - total) / 2;
+    ctx.font = "600 " + fs + "px " + SANS; ctx.fillStyle = b.col;
+    ctx.fillText(b.n, sx, by + 100);
+    if (b.small) { var nw = ctx.measureText(b.n).width; ctx.font = "500 30px " + SANS; ctx.fillStyle = b.col === "#FFFFFF" ? "#D1D5DB" : b.col; ctx.fillText(b.small, sx + nw + 8, by + 100); }
+    ctx.font = "500 18px " + SANS; ctx.fillStyle = "#E5E7EB"; ctx.textAlign = "center";
+    var lab = b.l, lfs = 18;
+    while (ctx.measureText(lab).width > bw - 20 && lfs > 13) { lfs -= 1; ctx.font = "500 " + lfs + "px " + SANS; }
+    ctx.fillText(lab, x + bw / 2, by + 134);
+    if (b.sub) { ctx.font = "400 14px " + SANS; ctx.fillStyle = b.col; ctx.fillText(b.sub, x + bw / 2, by + 158); }
+    ctx.textAlign = "left";
   });
 
-  /* frise */
-  var fx = 64, fw = 1072, fy = 414;
-  var X = function(a){ return fx + Math.max(0, Math.min(1, a / lifeExp)) * fw; };
-  var xA = X(age), xH = X(Math.min(HEALTH, lifeExp));
-  ctx.fillStyle = "#6B7280"; rr(ctx, fx, fy - 6, Math.max(12, xA - fx - 3), 12, 6); ctx.fill();
-  if (xH > xA + 3) { ctx.fillStyle = "#E11D2E"; rr(ctx, xA, fy - 8, xH - xA, 16, 6); ctx.fill(); }
-  if (fx + fw > xH + 3) { ctx.fillStyle = "#2A2D35"; rr(ctx, xH + 3, fy - 6, fx + fw - xH - 3, 12, 6); ctx.fill(); }
-  ctx.beginPath(); ctx.arc(xA, fy, 9, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#E11D2E"; ctx.stroke();
-  ctx.font = "600 14px " + MONO; ctx.fillStyle = "#fff"; ctx.textAlign = "center";
-  var la = age + " ans", law = ctx.measureText(la).width;
-  ctx.fillText(la, Math.max(fx + law / 2, Math.min(fx + fw - law / 2, xA)), fy - 22);
-  ctx.font = "400 13px " + MONO; ctx.fillStyle = "#9CA3AF";
-  ctx.textAlign = "left"; ctx.fillText("0", fx, fy + 32);
-  ctx.textAlign = "right"; ctx.fillText(fmtLife(lifeExp) + " ans", fx + fw, fy + 32);
-  if (HEALTH < lifeExp) {
-    ctx.strokeStyle = "#9CA3AF"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xH, fy - 12); ctx.lineTo(xH, fy + 10); ctx.stroke();
-    ctx.textAlign = "center";
-    var lh = "63,9 ans";
-    if (Math.abs(xH - (fx + fw)) > 80) ctx.fillText(lh, xH, fy + 32);
+  /* mini courbe d’énergie */
+  var cx0 = 64, cw = 1072, top = 306, base = 432;
+  var X = function(a){ return cx0 + Math.max(0, Math.min(1, a / lifeExp)) * cw; };
+  var Y = function(a){ var v = curveY(a); return top + (v - 112) / (240 - 112) * (base - top); };
+  function areaPath(a0, a1){
+    ctx.beginPath(); ctx.moveTo(X(a0), base);
+    for (var k = 0; k <= 120; k++){ var a = a0 + (a1 - a0) * k / 120; ctx.lineTo(X(a), Y(a)); }
+    ctx.lineTo(X(a1), base); ctx.closePath();
   }
-  ctx.textAlign = "left";
+  /* aire grise sous toute la courbe */
+  ctx.beginPath(); ctx.moveTo(X(0), base);
+  for (var k0 = 0; k0 <= 240; k0++){ var aa = lifeExp * k0 / 240; ctx.lineTo(X(aa), Y(aa)); }
+  ctx.lineTo(X(lifeExp), base); ctx.closePath();
+  ctx.fillStyle = "rgba(255,255,255,0.05)"; ctx.fill();
+  var goldEnd = end;
+  if (age < goldEnd) {
+    var ggr = ctx.createLinearGradient(0, top, 0, base);
+    ggr.addColorStop(0, "rgba(245,158,11,0.55)"); ggr.addColorStop(1, "rgba(245,158,11,0.10)");
+    areaPath(age, goldEnd); ctx.fillStyle = ggr; ctx.fill();
+    if (recovered) {
+      var gs = Math.max(age, c);
+      if (gs < goldEnd) {
+        var vgr = ctx.createLinearGradient(0, top, 0, base);
+        vgr.addColorStop(0, "rgba(16,185,129,0.70)"); vgr.addColorStop(1, "rgba(16,185,129,0.16)");
+        areaPath(gs, goldEnd); ctx.fillStyle = vgr; ctx.fill();
+      }
+    }
+  }
+  /* courbe */
+  ctx.beginPath();
+  for (var k1 = 0; k1 <= 240; k1++){ var a1 = lifeExp * k1 / 240; if (k1) ctx.lineTo(X(a1), Y(a1)); else ctx.moveTo(X(a1), Y(a1)); }
+  ctx.strokeStyle = "#F3F4F6"; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx0, base + 0.5); ctx.lineTo(cx0 + cw, base + 0.5); ctx.stroke();
+
+  var xA = X(age), xH = X(Math.min(HEALTH, lifeExp)), xC = X(Math.min(c, lifeExp));
+  /* bascule 63,9 */
+  if (HEALTH < lifeExp) {
+    ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = "rgba(245,158,11,0.9)"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(xH, top - 6); ctx.lineTo(xH, base); ctx.stroke(); ctx.restore();
+    ctx.font = "500 13px " + MONO; ctx.fillStyle = "#F59E0B"; ctx.textAlign = "center";
+    ctx.fillText("63,9 ans", xH, base + 24);
+  }
+  /* reprise */
+  if (recovered && c > age) {
+    ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = "#10B981"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(xC, top - 6); ctx.lineTo(xC, base); ctx.stroke(); ctx.restore();
+    ctx.font = "600 13px " + MONO; ctx.fillStyle = "#34D399"; ctx.textAlign = "center";
+    var rl = "Reprise · " + c + " ans", rlw = ctx.measureText(rl).width;
+    ctx.fillText(rl, Math.max(cx0 + rlw / 2, Math.min(cx0 + cw - rlw / 2, xC)), top - 12);
+  }
+  /* aujourd’hui */
+  ctx.strokeStyle = "#E11D2E"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(xA, top - 4); ctx.lineTo(xA, base); ctx.stroke();
+  ctx.beginPath(); ctx.arc(xA, Y(age), 7, 0, Math.PI * 2); ctx.fillStyle = "#E11D2E"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#fff"; ctx.stroke();
+  if (!(recovered && c > age && Math.abs(xC - xA) < 170)) {
+    var pl2 = "Toi · " + age + " ans";
+    ctx.font = "600 13px " + MONO; var plw = ctx.measureText(pl2).width + 22;
+    var pcx = Math.max(cx0 + plw / 2, Math.min(cx0 + cw - plw / 2, xA));
+    ctx.fillStyle = "#E11D2E"; rr(ctx, pcx - plw / 2, top - 26, plw, 24, 12); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(pl2, pcx, top - 13); ctx.textBaseline = "alphabetic";
+  } else {
+    ctx.font = "600 13px " + MONO; var t2 = "Toi · " + age + " ans", t2w = ctx.measureText(t2).width + 22;
+    var tcx = Math.max(cx0 + t2w / 2, Math.min(xC - 16 - t2w / 2, xA));
+    ctx.fillStyle = "#E11D2E"; rr(ctx, tcx - t2w / 2, top - 26, t2w, 24, 12); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(t2, tcx, top - 13); ctx.textBaseline = "alphabetic";
+  }
+  ctx.font = "400 13px " + MONO; ctx.fillStyle = "#9CA3AF";
+  ctx.textAlign = "left"; ctx.fillText("0", cx0, base + 24);
+  ctx.textAlign = "right"; ctx.fillText(fmtLife(lifeExp) + " ans", cx0 + cw, base + 24);
+  /* légende mini */
+  ctx.textAlign = "left"; ctx.font = "500 13px " + SANS;
+  var lx = cx0, ly = 482;
+  function leg(col, txt){ ctx.fillStyle = col; rr(ctx, lx, ly - 10, 12, 12, 3); ctx.fill(); ctx.fillStyle = "#D1D5DB"; ctx.fillText(txt, lx + 18, ly); lx += 18 + ctx.measureText(txt).width + 26; }
+  leg("#F59E0B", "Fenêtre d’or");
+  if (recovered) leg("#10B981", "Temps libre en pleine forme");
+  ctx.fillStyle = "#E11D2E"; ctx.fillRect(lx, ly - 12, 3, 15); ctx.fillStyle = "#D1D5DB"; ctx.fillText("Aujourd’hui", lx + 10, ly);
 
   /* citation */
-  ctx.font = "600 44px " + SANS; ctx.fillStyle = "#fff";
+  ctx.font = "600 42px " + SANS; ctx.fillStyle = "#fff"; ctx.textAlign = "left";
   var q1 = "« J’ai décidé d’arrêter de m’emmerder. Et toi ";
   ctx.fillText(q1, 64, 548);
   var qw = ctx.measureText(q1).width;
@@ -629,18 +866,16 @@ function drawCard(){
 
   /* pied */
   ctx.fillStyle = "rgba(255,255,255,0.10)"; ctx.fillRect(64, 572, 1072, 1);
-  ctx.font = "400 14px " + MONO; ctx.fillStyle = "#9CA3AF";
-  var f1 = "Fais ton calcul sur sebastienmot.com/temps";
-  ctx.fillText(f1, 64, 600);
-  var f1w = ctx.measureText(f1).width;
-  ctx.fillText("·", 64 + f1w + 14, 600);
-  ctx.fillText("Partage ton expérience sur clic.blog", 64 + f1w + 34, 600);
+  ctx.font = "400 15px " + MONO; ctx.fillStyle = "#9CA3AF";
+  ctx.fillText("sebastienmot.com/temps · clic.blog", 64, 602);
+  ctx.textAlign = "right"; ctx.fillText("Fais ton calcul en 10 secondes", 1136, 602);
+  ctx.textAlign = "left";
 }
 
 $("btnCard").addEventListener("click", function(){
   var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
   Promise.all([ready,
-    document.fonts ? document.fonts.load('600 112px "Geist"') : null,
+    document.fonts ? Promise.all([document.fonts.load('600 84px "Geist"'), document.fonts.load('500 18px "Geist"'), document.fonts.load('600 42px "Geist"'), document.fonts.load('600 14px "GeistMono"')]) : null,
     document.fonts ? document.fonts.load('500 13px "GeistMono"') : null
   ]).then(function(){
     drawCard();
