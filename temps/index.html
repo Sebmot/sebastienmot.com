@@ -99,6 +99,13 @@ input[type=range]:focus-visible{outline:2px solid #E11D2E;outline-offset:4px;bor
 .frise{padding:26px 32px 18px}
 .frise svg{display:block;width:100%;height:auto}
 .frise-legend-m{display:none}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:12px;padding:3px;background:#E9E9ED;border-radius:999px}
+.seg button{appearance:none;border:0;background:transparent;color:#4B5563;font:inherit;font-size:12.5px;font-weight:500;height:28px;border-radius:999px;cursor:pointer;padding:0 6px;white-space:nowrap;transition:background .15s,color .15s}
+.seg button:hover{color:#0F1115}
+.seg button[aria-pressed=true]{background:#fff;color:#0F1115;font-weight:600;box-shadow:0 1px 2px rgba(17,19,24,.14)}
+.seg button:focus-visible{outline:2px solid #E11D2E;outline-offset:1px}
+.frise-head{flex-direction:column;align-items:flex-start;gap:12px}
+.frise-explain{margin:0 0 2px;font-size:14.5px;line-height:1.55;color:#4B5563}
 .today{margin-top:24px;background:#F5F5F7;border:1px solid rgba(17,19,24,.08);border-left:4px solid #E11D2E;border-radius:14px;padding:28px 34px 26px;box-shadow:0 1px 2px rgba(17,19,24,.04),0 8px 24px -16px rgba(17,19,24,.10)}
 .today h3{margin:0 0 12px;font-size:19px;font-weight:600;letter-spacing:-.02em}
 .today p{margin:0;font-size:18px;line-height:1.62;color:#27272A;max-width:960px}
@@ -240,6 +247,8 @@ main{padding-bottom:64px}
   .share .btns{grid-template-columns:1fr}
   .preview{font-size:14px;padding:16px}
   .lifebar .txt{justify-content:center;text-align:center;font-size:12.5px}
+  .frise-head{align-items:center}
+  .frise-explain{text-align:center;margin:-4px auto 14px;font-size:14px}
   .clic-top{justify-content:center}
   .clic .side{align-items:center;justify-self:center;width:100%}
   main{padding-bottom:44px}
@@ -261,9 +270,10 @@ main{padding-bottom:64px}
     <div class="card set"><div class="labrow"><span class="num" aria-hidden="true">1</span><label class="lab" for="ageInput">Ton âge</label></div><div class="val"><span id="ageVal">45</span><small>ans</small></div>
       <input type="range" id="ageInput" min="15" max="90" step="1" value="45" aria-label="Ton âge">
       <div class="ticks"><span>15</span><span>90</span></div></div>
-    <div class="card set"><div class="labrow"><span class="num" aria-hidden="true">2</span><label class="lab" for="lifeInput">Espérance de vie</label><span class="infowrap"><button class="infobtn" id="infoBtn" type="button" aria-label="Sources des chiffres" aria-expanded="false" aria-controls="infoPop">i</button><span class="infopop" id="infoPop" role="tooltip" hidden>Moyennes officielles Belgique : espérance de vie 82,5 ans (Statbel 2025), années de vie en bonne santé 63,9 ans (Eurostat 2024), pension légale 66 ans puis 67 ans dès 2030.</span></span></div><div class="val"><span id="lifeVal">82,5</span><small>ans</small></div>
-      <input type="range" id="lifeInput" min="50" max="100" step="0.5" value="82.5" aria-label="Espérance de vie">
-      <div class="note">Moyenne Belgique par défaut (Statbel 2025)</div></div>
+    <div class="card set"><div class="labrow"><span class="num" aria-hidden="true">2</span><label class="lab" for="lifeInput">Espérance de vie</label><span class="infowrap"><button class="infobtn" id="infoBtn" type="button" aria-label="Sources des chiffres" aria-expanded="false" aria-controls="infoPop">i</button><span class="infopop" id="infoPop" role="tooltip" hidden>Moyennes officielles Belgique : espérance de vie 82,5 ans (Statbel 2025 : 80,5 ans pour un homme, 84,4 ans pour une femme), années de vie en bonne santé 63,9 ans (Eurostat 2024), pension légale 66 ans puis 67 ans dès 2030.</span></span></div><div class="val"><span id="lifeVal">82,5</span><small>ans</small></div>
+      <input type="range" id="lifeInput" min="50" max="100" step="0.1" value="82.5" aria-label="Espérance de vie">
+      <div class="note" id="lifeNote">Moyenne Belgique : 82,5 ans (Statbel 2025)</div>
+      <div class="seg" id="lifeSeg" role="group" aria-label="Espérance de vie selon le sexe"><button type="button" data-life="82.5" aria-pressed="true">Moyenne</button><button type="button" data-life="80.5" aria-pressed="false">Homme</button><button type="button" data-life="84.4" aria-pressed="false">Femme</button></div></div>
     <div class="card set set-hot"><div class="labrow"><span class="num red" aria-hidden="true">3</span><label class="lab" for="ctrlInput">Âge où tu reprends ton temps</label></div><div class="val"><span id="ctrlVal">67</span><small>ans</small></div>
       <input type="range" class="red" id="ctrlInput" min="45" max="85" step="1" value="67" aria-label="Âge où tu reprends ton temps">
       <div class="hint" id="ctrlHint">← Glisse à gauche pour tester plus tôt</div>
@@ -272,8 +282,9 @@ main{padding-bottom:64px}
   <div class="pill-row"><div class="pill" id="pill" aria-live="polite">Glisse vers 50 ans : tu récupères <b>+5 077 journées</b> en pleine forme.</div></div>
 
   <div class="block">
-    <div class="sec-head"><h2>Frise de ta vie &amp; courbe d’énergie</h2>
-      <div class="legend"><span><i style="width:22px;height:3px;background:#0F1115;border-radius:2px"></i>Énergie / santé</span><span><i style="width:14px;height:14px;background:#F59E0B;border-radius:3px"></i>Fenêtre d’or</span><span><i style="width:14px;height:14px;background:#10B981;border-radius:3px"></i>Temps libre en pleine forme</span><span><i style="width:3px;height:14px;background:#E11D2E;border-radius:2px"></i>Aujourd’hui</span></div></div>
+    <div class="sec-head frise-head"><h2>Frise de ta vie &amp; courbe d’énergie</h2>
+      <p class="frise-explain">En Belgique, on vit en moyenne 63,9 ans en bonne santé (Eurostat 2024). Après ce cap, l’énergie décroche alors que la pension légale passe à 67 ans.</p>
+      <div class="legend"><span><i style="width:3px;height:14px;background:#E11D2E;border-radius:2px"></i>Aujourd’hui</span><span><i style="width:14px;height:14px;background:rgba(245,158,11,.45);border:1px solid #F59E0B;border-radius:3px"></i>En pleine forme (jusqu’à 63,9 ans)</span><span><i style="width:14px;height:14px;background:rgba(16,185,129,.5);border:1px solid #10B981;border-radius:3px"></i>Temps libre récupéré</span><span><i style="width:22px;height:3px;background:#9CA3AF;border-radius:2px"></i>Au ralenti (après 63,9 ans)</span></div></div>
     <div class="card frise"><div id="friseHost"></div></div>
   </div>
 
@@ -288,11 +299,11 @@ main{padding-bottom:64px}
       <div class="txt"><span id="lbTxt"><b>54,5 % de ta vie déjà passée</b></span><span id="remainInfo">13 696 journées restantes</span></div></div>
     <div class="counters">
       <div class="card cnt"><div class="n" id="cNoels">38</div><div><div class="l">Noëls restants</div><div class="s">pas un de plus, en moyenne</div></div></div>
-      <div class="card cnt"><div class="n" id="cEtes">19</div><div><div class="l">Étés en pleine forme</div><div class="s">avant la bascule des 63,9 ans</div></div></div>
+      <div class="card cnt"><div class="n" id="cEtes">19</div><div><div class="l">Étés en pleine forme</div><div class="s">avant le cap des 63,9 ans en bonne santé</div></div></div>
       <div class="card cnt"><div class="n" id="cJoursSante">6 903</div><div><div class="l">Journées en pleine santé</div><div class="s" id="cJoursSanteSub">sur 13 696 restantes, le reste au ralenti</div></div></div>
       <div class="card cnt alert" id="libresCard"><div class="n red" id="cLibres">0</div><div><div class="l">Années libres en pleine forme</div><div class="s" id="cLibresSub">si tu attends 67 ans</div></div></div>
       <div class="card cnt"><div class="n" id="cDiners">75</div><div><div class="l">Dîners avec un ami proche</div><div class="s">s’il vous reste 2 repas par an</div></div></div>
-      <div class="card cnt"><div class="n" id="cExp">25<small>ans</small></div><div><div class="l">D’expérience déjà accumulée</div><div class="s" id="cExpSub">qui valent de l’or pour d’autres</div></div></div>
+      <div class="card cnt"><div class="n" id="cExp">25<small>ans</small></div><div><div class="l">D’expérience accumulée</div><div class="s" id="cExpSub">estimée depuis tes 20 ans, qui vaut de l’or pour d’autres</div></div></div>
     </div>
   </div>
 
@@ -334,7 +345,7 @@ var ageInput = $("ageInput"), lifeInput = $("lifeInput"), ctrlInput = $("ctrlInp
 
 function fmtInt(n){ return Math.round(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, " "); }
 function fmt1(n){ return n.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace(/[\u202f\u00a0]/g, " "); }
-function fmtLife(n){ return (Math.round(n * 2) / 2) % 1 === 0 ? String(Math.round(n)) : fmt1(n); }
+function fmtLife(n){ return Math.abs(n - Math.round(n)) < 1e-9 ? String(Math.round(n)) : fmt1(n); }
 function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
 function compute(){
@@ -412,7 +423,7 @@ function renderFrise(mobile){
   var L = layout(mobile), W = L.W, age = state.age, lifeExp = state.lifeExp, c = state.controlAge;
   var X = function(a){ return Math.max(0, Math.min(W, a / lifeExp * W)); };
   var s = [];
-  s.push('<svg viewBox="0 0 ' + W + ' ' + L.H + '" xmlns="http://www.w3.org/2000/svg" font-family="Geist, sans-serif" role="img" aria-label="Frise de ta vie : tu es ici à ' + age + ' ans, bascule pleine santé à 63,9 ans, reprise de ton temps à ' + c + ' ans, espérance de vie ' + fmtLife(lifeExp) + ' ans">');
+  s.push('<svg viewBox="0 0 ' + W + ' ' + L.H + '" xmlns="http://www.w3.org/2000/svg" font-family="Geist, sans-serif" role="img" aria-label="Frise de ta vie : tu es ici à ' + age + ' ans, cap des 63,9 ans en bonne santé, reprise de ton temps à ' + c + ' ans, espérance de vie ' + fmtLife(lifeExp) + ' ans">');
   s.push('<style>.halo{paint-order:stroke;stroke:#F5F5F7;stroke-width:3.5px;stroke-linejoin:round}</style><defs><linearGradient id="gg' + (mobile ? "m" : "d") + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.34"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0.05"/></linearGradient><linearGradient id="vg' + (mobile ? "m" : "d") + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10B981" stop-opacity="0.38"/><stop offset="1" stop-color="#10B981" stop-opacity="0.08"/></linearGradient></defs>');
   var gid = "gg" + (mobile ? "m" : "d"), vid = "vg" + (mobile ? "m" : "d");
 
@@ -439,8 +450,16 @@ function renderFrise(mobile){
       }
     }
   }
-  s.push('<path d="' + line + '" fill="none" stroke="#0F1115" stroke-width="' + (mobile ? 2.2 : 2.5) + '" stroke-linecap="round" stroke-linejoin="round"/>');
-  s.push('<text x="4" y="' + (mobile ? 104 : L.top + 34) + '" font-size="' + (mobile ? 10 : 11) + '" fill="#9CA3AF" font-family="GeistMono, monospace">ÉNERGIE / SANTÉ</text>');
+  if (HEALTH < lifeExp) {
+    var pb = [], pa = [];
+    for (var kb = 0; kb <= steps; kb++){ var ab = HEALTH * kb / steps; pb.push([X(ab), curveY(ab)]); }
+    for (var ka = 0; ka <= steps; ka++){ var aa2 = HEALTH + (lifeExp - HEALTH) * ka / steps; pa.push([X(aa2), curveY(aa2)]); }
+    s.push('<path d="' + pb.map(function(p, i){ return (i ? "L " : "M ") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ") + '" fill="none" stroke="#0F1115" stroke-width="' + (mobile ? 2.2 : 2.5) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+    s.push('<path data-role="slow" d="' + pa.map(function(p, i){ return (i ? "L " : "M ") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ") + '" fill="none" stroke="#9CA3AF" stroke-width="' + (mobile ? 2.2 : 2.5) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+  } else {
+    s.push('<path d="' + line + '" fill="none" stroke="#0F1115" stroke-width="' + (mobile ? 2.2 : 2.5) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+  }
+  s.push('<text x="4" y="' + (mobile ? 104 : L.top + 34) + '" font-size="' + (mobile ? 10 : 11) + '" fill="#9CA3AF" font-family="GeistMono, monospace">COURBE D’ÉNERGIE</text>');
 
   /* chapitres */
   var gap = mobile ? 2 : 4;
@@ -461,8 +480,8 @@ function renderFrise(mobile){
   }
   /* libellé fenêtre d’or, sous la courbe */
   if (age < goldEnd) {
-    var gl = mobile ? age + " → 63,9 ans" : "Ta vraie fenêtre d’or : " + age + " → " + (lifeExp < HEALTH ? fmtLife(lifeExp) : "63,9") + " ans";
-    if (mobile && lifeExp < HEALTH) gl = age + " → " + fmtLife(lifeExp) + " ans";
+    var gl = mobile ? "En pleine forme" : "En pleine forme : " + age + " → " + (lifeExp < HEALTH ? fmtLife(lifeExp) : "63,9") + " ans";
+    
     var gx = (X(age) + X(goldEnd)) / 2, gw = textW(gl, mobile ? 11 : 13.5, false);
     gx = Math.max(gw / 2 + 2, Math.min(W - gw / 2 - 2, gx));
     var gyMid = (curveY((age + goldEnd) / 2) + L.base) / 2 + 4;
@@ -514,13 +533,13 @@ function renderFrise(mobile){
     if (sub && !mobile) out += '<text x="' + best.x.toFixed(1) + '" y="' + (yy + 16) + '" text-anchor="' + best.an + '" font-size="' + L.fsS + '" fill="#6B7280">' + esc(sub) + '</text>';
     return out;
   }
-  if (showHealth) s.push(place(xH, mobile ? "Bascule · 63,9 ans" : "Bascule pleine santé · 63,9 ans", "Eurostat 2024", 1, "#0F1115", xH > xC ? "start" : "end"));
+  if (showHealth) s.push(place(xH, mobile ? "Bonne santé · 63,9 ans" : "Cap bonne santé : 63,9 ans", "Eurostat 2024", 1, "#0F1115", xH > xC ? "start" : "end"));
   var cLabel = (c === 67 ? "Retraite classique · 67 ans" : "Reprise de ton temps · " + c + " ans");
   if (mobile) cLabel = (c === 67 ? "Retraite · 67 ans" : "Reprise · " + c + " ans");
   var cSub = "";
-  if (c > HEALTH) { var dd = +(c - HEALTH).toFixed(1); cSub = fmt1(dd) + (dd > 1 ? " ans après la bascule" : " an après la bascule"); }
-  else if (c < HEALTH) { var d2 = +(HEALTH - c).toFixed(1); cSub = fmt1(d2) + (d2 > 1 ? " ans avant la bascule" : " an avant la bascule"); }
-  else cSub = "au moment de la bascule";
+  if (c > HEALTH) { var dd = +(c - HEALTH).toFixed(1); cSub = fmt1(dd) + (dd > 1 ? " ans après" : " an après") + " les 63,9 ans en bonne santé"; }
+  else if (c < HEALTH) { var d2 = +(HEALTH - c).toFixed(1); cSub = fmt1(d2) + (d2 > 1 ? " ans avant" : " an avant") + " les 63,9 ans en bonne santé"; }
+  else cSub = "au cap des 63,9 ans en bonne santé";
   s.push(place(xC, cLabel, cSub, 2, (c < HEALTH && c >= age) ? "#047857" : "#4B5563", xC >= xH ? "start" : "end"));
 
   /* aujourd’hui */
@@ -595,6 +614,7 @@ function render(){
   $("ageVal").textContent = age;
   $("lifeVal").textContent = fmtLife(state.lifeExp);
   $("ctrlVal").textContent = state.controlAge;
+  syncLifeSeg();
   $("ctrlNote").textContent = state.controlAge === 67 ? "Pension légale : 66 ans, puis 67 ans dès 2030" : (state.controlAge === 66 ? "Pension légale actuelle : 66 ans" : "Tu choisis quand tu reprends ton temps");
   setFill(ageInput); setFill(lifeInput); setFill(ctrlInput);
   $("pill").innerHTML = pillHtml();
@@ -618,22 +638,20 @@ function render(){
   lib.textContent = r.libres % 1 === 0 ? fmtInt(r.libres) : fmt1(r.libres);
   if (r.libres > 0) {
     lib.className = "n green"; card.className = "card cnt good";
-    var dd = recoveredDays();
-    $("cLibresSub").textContent = "+" + fmtInt(dd) + " " + pl(dd, "journée", "journées") + " en pleine forme " + pl(dd, "récupérée", "récupérées");
+    $("cLibresSub").textContent = "entre " + c + " ans et le cap des 63,9 ans en bonne santé";
   } else {
     lib.className = "n red"; card.className = "card cnt alert";
-    if (c > HEALTH) {
-      var gap = +(c - HEALTH).toFixed(1);
-      $("cLibresSub").textContent = "Tu attends " + c + " ans : " + fmt1(gap) + (gap > 1 ? " ans" : " an") + " après la fin de ta pleine forme";
-    } else if (age >= HEALTH) {
-      $("cLibresSub").textContent = "La bascule des 63,9 ans est déjà passée";
+    if (age >= HEALTH) {
+      $("cLibresSub").textContent = "le cap des 63,9 ans en bonne santé est déjà passé";
+    } else if (c > HEALTH) {
+      $("cLibresSub").textContent = "si tu attends " + c + " ans (après les 63,9 ans en bonne santé)";
     } else {
-      $("cLibresSub").textContent = "Si tu attends " + c + " ans";
+      $("cLibresSub").textContent = "si tu attends " + c + " ans (au cap des 63,9 ans en bonne santé)";
     }
   }
   $("cDiners").textContent = fmtInt(r.diners);
   $("cExp").innerHTML = fmtInt(r.exp) + "<small>" + (r.exp > 1 ? "ans" : "an") + "</small>";
-  $("cExpSub").textContent = r.exp === 0 ? "ton vrai terrain commence maintenant" : "qui valent de l’or pour d’autres";
+  $("cExpSub").textContent = r.exp === 0 ? "ton vrai terrain commence maintenant" : "estimée depuis tes 20 ans, qui vaut de l’or pour d’autres";
   $("clicTitle").textContent = r.exp === 0 ? "Tu as toute ta liberté devant toi : viens apprendre des vrais retours de terrain." : ("Tu as déjà " + r.exp + (r.exp > 1 ? " ans" : " an") + " d’expérience dans les jambes.");
   var txt = shareText(r);
   $("sharePreviewTxt").textContent = txt;
@@ -653,6 +671,28 @@ function syncControls(){
 
 ageInput.addEventListener("input", function(){ state.age = +ageInput.value; syncControls(); render(); });
 lifeInput.addEventListener("input", function(){ state.lifeExp = +lifeInput.value; render(); });
+var LIFE_KINDS = [
+  { v: 82.5, note: "Moyenne Belgique : 82,5 ans (Statbel 2025)" },
+  { v: 80.5, note: "Homme en Belgique : 80,5 ans (Statbel 2025)" },
+  { v: 84.4, note: "Femme en Belgique : 84,4 ans (Statbel 2025)" }
+];
+var segBtns = [].slice.call(document.querySelectorAll("#lifeSeg button"));
+function syncLifeSeg(){
+  var v = state.lifeExp, note = "Espérance de vie personnalisée";
+  segBtns.forEach(function(btn){
+    var bv = +btn.getAttribute("data-life"), on = Math.abs(bv - v) < 0.001;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) LIFE_KINDS.forEach(function(k){ if (Math.abs(k.v - bv) < 0.001) note = k.note; });
+  });
+  $("lifeNote").textContent = note;
+}
+segBtns.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.lifeExp = +btn.getAttribute("data-life");
+    lifeInput.value = state.lifeExp;
+    render();
+  });
+});
 ctrlInput.addEventListener("input", function(){ state.controlAge = Math.max(state.age, +ctrlInput.value); ctrlInput.value = state.controlAge; render(); });
 var rT;
 window.addEventListener("resize", function(){ clearTimeout(rT); rT = setTimeout(drawFrise, 80); });
@@ -751,7 +791,7 @@ function drawCard(){
   if (recovered) boxes.push({ n: "+" + fmtInt(rec), l: "Journées en pleine forme récupérées", sub: "en reprenant ton temps à " + c + " ans", col: "#10B981", tint: "rgba(16,185,129,0.12)", bd: "rgba(16,185,129,0.45)" });
   else {
     var lib = r.libres % 1 === 0 ? fmtInt(r.libres) : fmt1(r.libres);
-    boxes.push({ n: lib, l: (r.libres > 1 ? "ans libres" : "année libre") + " avant 63,9 ans", sub: c > HEALTH ? "si tu attends " + c + " ans" : (age >= HEALTH ? "la bascule est passée" : ""), col: "#FF3B4E", tint: "rgba(225,29,46,0.13)", bd: "rgba(225,29,46,0.5)" });
+    boxes.push({ n: lib, l: (r.libres > 1 ? "ans libres" : "année libre") + " avant 63,9 ans", sub: c > HEALTH ? "si tu attends " + c + " ans" : (age >= HEALTH ? "le cap des 63,9 ans est passé" : ""), col: "#FF3B4E", tint: "rgba(225,29,46,0.13)", bd: "rgba(225,29,46,0.5)" });
   }
   var bx0 = 64, gap = 16, bw = (1072 - 3 * gap) / 4, by = 100, bh = 176;
   boxes.forEach(function(b, i){
@@ -847,8 +887,8 @@ function drawCard(){
   ctx.textAlign = "left"; ctx.font = "500 13px " + SANS;
   var lx = cx0, ly = 482;
   function leg(col, txt){ ctx.fillStyle = col; rr(ctx, lx, ly - 10, 12, 12, 3); ctx.fill(); ctx.fillStyle = "#D1D5DB"; ctx.fillText(txt, lx + 18, ly); lx += 18 + ctx.measureText(txt).width + 26; }
-  leg("#F59E0B", "Fenêtre d’or");
-  if (recovered) leg("#10B981", "Temps libre en pleine forme");
+  leg("#F59E0B", "En pleine forme (jusqu’à 63,9 ans)");
+  if (recovered) leg("#10B981", "Temps libre récupéré");
   ctx.fillStyle = "#E11D2E"; ctx.fillRect(lx, ly - 12, 3, 15); ctx.fillStyle = "#D1D5DB"; ctx.fillText("Aujourd’hui", lx + 10, ly);
 
   /* citation */
